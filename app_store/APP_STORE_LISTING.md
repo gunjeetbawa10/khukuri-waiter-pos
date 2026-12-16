@@ -1,6 +1,6 @@
 # App Store Connect Submission Kit — Khukuri
 
-Everything you need to copy-paste into **App Store Connect** to publish **Khukuri** (`com.waiterpos.waiterPos`) on TestFlight, the App Store, or Unlisted App Distribution.
+Everything you need to copy-paste into **App Store Connect** to publish **Khukuri** (`com.khukuribar.waiterpos`) on TestFlight, the App Store, or Unlisted App Distribution.
 
 ---
 
@@ -8,7 +8,7 @@ Everything you need to copy-paste into **App Store Connect** to publish **Khukur
 
 - **App Name** *(30 chars max)*: `Khukuri` *(7 chars)*
 - **Subtitle** *(30 chars max)*: `Restaurant & Bar Waiter POS` *(27 chars)*
-- **Bundle ID**: `com.waiterpos.waiterPos`
+- **Bundle ID**: `com.khukuribar.waiterpos`
 - **SKU**: `khukuri-waiter-pos-01`
 - **Primary Language**: English (U.K.)
 - **Primary Category**: Business
