@@ -11,10 +11,28 @@ if [[ ! -f "supabase.json" ]]; then
 fi
 
 flutter pub get
-flutter build ipa --release \
-  --dart-define-from-file=supabase.json \
-  --export-options-plist=ios/ExportOptions.plist
+flutter build ios --release --no-codesign --dart-define-from-file=supabase.json
+
+rm -rf build/ios/archive build/ios/ipa
+
+xcodebuild \
+  -workspace ios/Runner.xcworkspace \
+  -scheme Runner \
+  -configuration Release \
+  -destination "generic/platform=iOS" \
+  -archivePath build/ios/archive/Runner.xcarchive \
+  CODE_SIGN_IDENTITY="" \
+  CODE_SIGNING_REQUIRED=NO \
+  CODE_SIGNING_ALLOWED=NO \
+  archive
+
+xcodebuild \
+  -exportArchive \
+  -archivePath build/ios/archive/Runner.xcarchive \
+  -exportOptionsPlist ios/ExportOptions.plist \
+  -exportPath build/ios/ipa \
+  -allowProvisioningUpdates
 
 echo ""
-echo "Archive ready at: $ROOT_DIR/build/ios/ipa/"
-echo "Upload via Xcode Organizer (Window -> Organizer) or Apple Transporter."
+echo "Signed App Store IPA ready at: $ROOT_DIR/build/ios/ipa/"
+echo "Upload via Apple Transporter or Xcode Organizer."
